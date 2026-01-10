@@ -1,0 +1,8 @@
+<div class="text-white p-2 rounded flex items-center justify-between space-x-2.5">
+  <span class="example-pizza-party text-sm" matSnackBarLabel>
+    {{ data?.message || 'Ha ocurrido un error' }}
+  </span>
+  <span matSnackBarActions>
+    <button matButton matSnackBarAction (click)="snackBarRef.dismissWithAction()">❌</button>
+  </span>
+</div>
