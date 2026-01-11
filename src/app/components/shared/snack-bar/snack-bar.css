@@ -1,0 +1,23 @@
+.snack-bar-error {
+  color: #f44336;
+}
+
+.snack-bar-success {
+  color: whitesmoke;
+}
+
+button[matSnackBarAction] {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+button[matSnackBarAction]:hover {
+  border: 1px solid #9e9e9e;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+}

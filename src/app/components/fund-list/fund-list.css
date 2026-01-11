@@ -1,0 +1,17 @@
+table {
+  width: 100%;
+  min-width: 600px;
+}
+
+th.mat-header-cell,
+td.mat-cell {
+  text-align: center;
+}
+
+/* Minimum space for the date column. */
+.mat-column-date,
+.mat-column-amount,
+.mat-column-minAmount {
+  min-width: 150px;
+  white-space: nowrap;
+}
