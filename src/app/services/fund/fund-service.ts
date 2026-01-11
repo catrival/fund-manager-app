@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Fund, FundCategory } from '../../models/fund.model';
+import { Fund, FundCategory } from '@models/fund.model';
 import { delay, Observable, of } from 'rxjs';
 
 @Injectable({

@@ -1,4 +1,4 @@
-<section class="w-full px-4 py-4 md:px-40 md:py-4.5">
+<section class="w-full px-4 py-4 lg:px-40 md:py-4.5">
   <mat-tab-group>
     <mat-tab label="Fondos Disponibles">
       @if (isLoading()) {
@@ -20,7 +20,7 @@
 
             <ng-container matColumnDef="minAmount">
               <th mat-header-cell *matHeaderCellDef>Monto mínimo</th>
-              <td mat-cell *matCellDef="let fund">{{ fund.minAmount | currencyCop }}</td>
+              <td mat-cell *matCellDef="let fund">{{ fund.minAmount | currency }}</td>
             </ng-container>
 
             <ng-container matColumnDef="category">
@@ -41,8 +41,8 @@
               </td>
             </ng-container>
 
-            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsFunds"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumnsFunds"></tr>
           </table>
         </div>
       }
@@ -69,22 +69,24 @@
             </ng-container>
             <ng-container matColumnDef="amount">
               <th mat-header-cell *matHeaderCellDef>Monto</th>
-              <td mat-cell *matCellDef="let transaction">{{ transaction.amount | currencyCop }}</td>
+              <td mat-cell *matCellDef="let transaction">{{ transaction.amount | currency }}</td>
             </ng-container>
             <ng-container matColumnDef="date">
               <th mat-header-cell *matHeaderCellDef>Fecha</th>
-              <td mat-cell *matCellDef="let transaction">{{ transaction.date }}</td>
+              <td mat-cell *matCellDef="let transaction">
+                {{ transaction.date | date: 'yyyy-MM-dd HH:mm:ss' }}
+              </td>
             </ng-container>
             <ng-container matColumnDef="notification">
               <th mat-header-cell *matHeaderCellDef>Notificación</th>
               <td mat-cell *matCellDef="let transaction">{{ transaction.notification }}</td>
             </ng-container>
-            <tr mat-header-row *matHeaderRowDef="displayedColumns2"></tr>
-            <tr mat-row *matRowDef="let row; columns: displayedColumns2"></tr>
+            <tr mat-header-row *matHeaderRowDef="displayedColumnsTransactions"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumnsTransactions"></tr>
           </table>
         </div>
       }
     </mat-tab>
   </mat-tab-group>
-  <div class="mt-6 text-lg font-semibold">Saldo actual: {{ currentBalance() | currencyCop }}</div>
+  <div class="mt-6 text-lg font-semibold">Saldo actual: {{ currentBalance() | currency }}</div>
 </section>

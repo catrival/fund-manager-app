@@ -3,25 +3,20 @@
     class="bg-gray-800 text-white py-3 px-6.5 flex items-center justify-between"
     aria-label="Main navigation"
   >
-    <a class="font-bold text-xl tracking-tight" routerLink="/">BTG</a>
-    <div class="flex items-center">
+    <span class="font-bold text-xl tracking-tight">BTG</span>
+    <div class="flex items-center space-x-2">
       <a
-        class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-700 cursor-pointer"
-        routerLink="/home"
+        class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-600 cursor-pointer"
+        routerLink="/funds"
         routerLinkActive="bg-gray-700"
-        >Home</a
+        [routerLinkActiveOptions]="{ exact: false }"
+        >Fondos</a
       >
       <a
-        class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-700 cursor-pointer"
-        routerLink="/about"
+        class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-600 cursor-pointer"
+        routerLink="/About"
         routerLinkActive="bg-gray-700"
         >About</a
-      >
-      <a
-        class="text-sm px-4 py-2 leading-none rounded-full hover:bg-gray-700 cursor-pointer"
-        routerLink="/contact"
-        routerLinkActive="bg-gray-700"
-        >Contact</a
       >
     </div>
   </nav>

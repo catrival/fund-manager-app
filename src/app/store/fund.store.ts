@@ -1,7 +1,7 @@
 import { signal } from '@angular/core';
-import { Fund } from '../models/fund.model';
-import { NotificationMethod, Transaction } from '../models/transaction.model';
-import { TransactionType } from '../models/enums/transaction-type.enum';
+import { Fund } from '@models/fund.model';
+import { NotificationMethod, Transaction } from '@models/transaction.model';
+import { TransactionType } from '@models/enums/transaction-type.enum';
 
 /** Initial balance of the user. */
 const INITIAL_BALANCE = 500000;
@@ -30,7 +30,7 @@ export const fundStore = {
    */
   subscribe(fund: Fund, notification: NotificationMethod) {
     if (this.balance() < fund.minAmount) {
-      this.error.set('Insufficient balance to subscribe to the fund.');
+      this.error.set('Saldo insuficiente para suscribirse al fondo.');
       return;
     }
 
@@ -49,8 +49,6 @@ export const fundStore = {
     ]);
 
     this.error.set(null);
-    // eslint-disable-next-line no-console
-    console.log(`Subscribed to fund ${fund.name} with notification via ${notification}`);
   },
 
   /** Cancel the subscription to a fund and refund the current balance. */
