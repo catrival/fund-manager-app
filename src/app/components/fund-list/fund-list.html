@@ -47,7 +47,7 @@
       }
     </mat-tab>
     <mat-tab label="Historial de transacciones">
-        <app-transaction-table (openSnackBar)="openSnackBar($event.message, $event.type)" />
+      <app-transaction-table (openSnackBar)="openSnackBar($event.message, $event.type)" />
     </mat-tab>
   </mat-tab-group>
   <div class="mt-6 text-lg font-semibold">Saldo actual: {{ currentBalance() | currency }}</div>

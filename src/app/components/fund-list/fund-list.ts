@@ -198,6 +198,17 @@ export class FundList implements OnInit {
     }
   }
 
+  /** Opens a snackbar to display messages.
+   * @param message The message to display.
+   * @param type The type of message ('error' or 'success').
+   */
+  openSnackBar(message: string, type: 'error' | 'success' = 'error'): void {
+    this.snackBar.openFromComponent(SnackBar, {
+      duration: this.durationInSeconds * 1000,
+      data: { message, type },
+    });
+  }
+
   /** Fetches funds from the FundService and loads them into the store. */
   private getFunds(): void {
     this.isLoadingFunds.set(true);
@@ -215,16 +226,5 @@ export class FundList implements OnInit {
           this.isLoadingFunds.set(false);
         },
       });
-  }
-
-  /** Opens a snackbar to display messages.
-   * @param message The message to display.
-   * @param type The type of message ('error' or 'success').
-   */
-  openSnackBar(message: string, type: 'error' | 'success' = 'error'): void {
-    this.snackBar.openFromComponent(SnackBar, {
-      duration: this.durationInSeconds * 1000,
-      data: { message, type },
-    });
   }
 }
