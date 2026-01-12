@@ -1,8 +1,4 @@
-/** Fund categories enumeration. */
-export enum FundCategory {
-  FPV = 'FPV',
-  FIC = 'FIC',
-}
+import { FundCategory } from './enums/fund-category.enum';
 
 /** Represents a fund with its basic information. */
 export interface Fund {
@@ -14,6 +10,4 @@ export interface Fund {
   minAmount: number;
   /* Fund category type. */
   category: FundCategory;
-  /* Indicates if the user is subscribed to this fund. */
-  isSubscribed?: boolean;
 }
