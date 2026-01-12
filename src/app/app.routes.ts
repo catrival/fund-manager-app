@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { FundList } from './components/fund-list/fund-list';
+import { FundList } from '@components/fund-list/fund-list';
 
 export const routes: Routes = [
   {

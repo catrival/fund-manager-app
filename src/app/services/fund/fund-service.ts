@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Fund, FundCategory } from '@models/fund.model';
+import { Fund } from '@models/fund.model';
 import { delay, Observable, of } from 'rxjs';
+import { MOCK_FUNDS } from '@mocks/fund.mock';
+import { NotificationMethod } from '@models/enums/notification-method.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -11,13 +13,40 @@ export class FundService {
    * @returns The list of all funds.
    */
   getFunds(): Observable<Fund[]> {
-    const mockStationData: Fund[] = [
-      { id: 1, name: 'FPV_BTG_PACTUAL_RECAUDADORA', minAmount: 75000, category: FundCategory.FPV },
-      { id: 2, name: 'FPV_BTG_PACTUAL_ECOPETROL', minAmount: 125000, category: FundCategory.FPV },
-      { id: 3, name: 'DEUDAPRIVADA', minAmount: 50000, category: FundCategory.FIC },
-      { id: 4, name: 'FDO-ACCIONES', minAmount: 250000, category: FundCategory.FIC },
-      { id: 5, name: 'FPV_BTG_PACTUAL_DINAMICA', minAmount: 100000, category: FundCategory.FPV },
-    ];
-    return of(mockStationData).pipe(delay(1000));
+    return of(MOCK_FUNDS).pipe(delay(1000));
+  }
+
+  /**
+   * Subscribes a user to a fund with a specific notification method.
+   * @param fundId The ID of the fund to subscribe to.
+   * @param userId The ID of the user subscribing.
+   * @param notificationMethod The preferred notification method.
+   * @returns An observable with the subscription result.
+   */
+  subscribeFund(
+    fundId: number,
+    userId: string,
+    notificationMethod: NotificationMethod
+  ): Observable<{ success: boolean; message: string }> {
+    return of({
+      success: true,
+      message: `Usuario ${userId} suscrito al fondo ${fundId} con notificación por ${notificationMethod}`,
+    }).pipe(delay(1000));
+  }
+
+  /**
+   * Cancels a user's subscription to a fund.
+   * @param fundId The ID of the fund to cancel subscription from.
+   * @param userId The ID of the user canceling the subscription.
+   * @returns An observable with the cancellation result.
+   */
+  cancelSubscription(
+    fundId: number,
+    userId: string
+  ): Observable<{ success: boolean; message: string }> {
+    return of({
+      success: true,
+      message: `Cancelación del usuario ${userId} al fondo ${fundId}`,
+    }).pipe(delay(1000));
   }
 }

@@ -20,7 +20,9 @@
       "@components/*": ["components/*"],
       "@store/*": ["store/*"],
       "@services/*": ["services/*"],
-      "@pipes/*": ["pipes/*"]
+      "@pipes/*": ["pipes/*"],
+      "@mocks/*": ["mocks/*"],
+      "@constants/*": ["constants/*"]
     }
   },
   "angularCompilerOptions": {

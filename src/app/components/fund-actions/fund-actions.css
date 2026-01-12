@@ -1,0 +1,5 @@
+/* Center alignment for buttons */
+:host {
+  display: flex;
+  justify-content: center;
+}

@@ -1,0 +1,24 @@
+<div class="flex justify-center gap-2">
+  @if (isSubscribed()) {
+    <button matButton="elevated" color="warn" (click)="cancel.emit()" [disabled]="isLoading()">
+      @if (isLoading()) {
+        <img src="dots-scale.svg" alt="Cargando..." class="w-5 h-5 inline-block" />
+      } @else {
+        Cancelar
+      }
+    </button>
+  } @else {
+    <button
+      matButton="elevated"
+      color="primary"
+      (click)="subscribe.emit()"
+      [disabled]="isLoading()"
+    >
+      @if (isLoading()) {
+        <img src="dots-scale.svg" alt="Cargando..." class="w-5 h-5 inline-block" />
+      } @else {
+        Subscribirse
+      }
+    </button>
+  }
+</div>
