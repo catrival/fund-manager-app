@@ -5,7 +5,7 @@
         <div class="flex items-center justify-center min-h-100">
           <img src="spinner.svg" alt="Cargando..." class="w-20 h-20" />
         </div>
-      } @else {
+      } @else if (funds().length > 0) {
         <div class="overflow-x-auto py-5 min-h-100 max-h-150">
           <table mat-table [dataSource]="funds()" class="mat-elevation-z8">
             <ng-container matColumnDef="id">
@@ -43,6 +43,10 @@
             <tr mat-header-row *matHeaderRowDef="displayedColumnsFunds"></tr>
             <tr mat-row *matRowDef="let row; columns: displayedColumnsFunds"></tr>
           </table>
+        </div>
+      } @else {
+        <div class="flex items-center justify-center min-h-100">
+          <p class="text-lg text-gray-500">No hay fondos disponibles</p>
         </div>
       }
     </mat-tab>

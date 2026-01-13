@@ -1,19 +1,33 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject, resource } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { Fund } from '@models/fund.model';
 import { delay, Observable, of } from 'rxjs';
-import { MOCK_FUNDS } from '@mocks/fund.mock';
 import { NotificationMethod } from '@models/enums/notification-method.enum';
+import { API_ENDPOINTS } from '@constants/api-config.constant';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FundService {
+  private readonly httpClient = inject(HttpClient);
+
+  /**
+   * rxResource to get funds from the API.
+   * Utilizes the new Angular signals features.
+   */
+  fundsResource = resource({
+    loader: () =>
+      import('rxjs').then(({ firstValueFrom }) =>
+        firstValueFrom(this.httpClient.get<Fund[]>(API_ENDPOINTS.FUNDS))
+      ),
+  });
+
   /**
    * Gets all the funds from the API.
    * @returns The list of all funds.
    */
   getFunds(): Observable<Fund[]> {
-    return of(MOCK_FUNDS).pipe(delay(1000));
+    return this.httpClient.get<Fund[]>(API_ENDPOINTS.FUNDS);
   }
 
   /**
