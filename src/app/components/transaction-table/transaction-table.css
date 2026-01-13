@@ -1,0 +1,6 @@
+/* Minimum space for the date column. */
+.mat-column-date,
+.mat-column-amount {
+  min-width: 150px;
+  white-space: nowrap;
+}

@@ -1,59 +1,50 @@
-# FundManagerApp
+# Fund Manager App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+Vista previa - Preview
+https://d3dwenp2xyizu5.cloudfront.net/funds
 
-## Development server
+<img width="1919" height="914" alt="image" src="https://github.com/user-attachments/assets/fc897d6a-23ce-410c-8af9-50c648ba903d" />
 
-To start a local development server, run:
+Este es un proyecto de gestión de fondos, desarrollado con Angular.
 
-```bash
-ng serve
-```
+## 🇪🇸 Español
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Comandos Principales
 
-## Code scaffolding
+| Comando              | Descripción                                                      |
+| :------------------- | :--------------------------------------------------------------- |
+| `npm install`        | Instala las dependencias del proyecto                            |
+| `npm start`          | Inicia el servidor de desarrollo en `http://localhost:4200/`     |
+| `npm run build`      | Compila el proyecto para producción en `dist/`                   |
+| `npm test`           | Ejecuta las pruebas unitarias con Vitest                         |
+| `ng test --coverage` | Ejecuta las pruebas y genera el reporte de cobertura             |
+| `npm run validate`   | Ejecuta el chequeo de formato (Prettier) y linting (ESLint)      |
+| `npm run format`     | Aplica el formato automático con Prettier                        |
+| `npm run lint`       | Ejecuta el análisis estático de código                           |
+| `ng build`           | Compila el proyecto para producción                              |
+| `ng generate --help` | Muestra ayuda y lista de esquemas generables (componentes, etc.) |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## 🇺🇸 English
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Web application for fund management (FPV/FIC) for clients.
 
-```bash
-ng generate --help
-```
+### Main Commands
 
-## Building
+| Command              | Description                                                    |
+| :------------------- | :------------------------------------------------------------- |
+| `npm install`        | Installs project dependencies                                  |
+| `npm start`          | Starts the development server at `http://localhost:4200/`      |
+| `npm run build`      | Compiles the project for production in `dist/`                 |
+| `npm test`           | Runs unit tests using Vitest                                   |
+| `ng test --coverage` | Runs tests and generates the coverage report                   |
+| `npm run validate`   | Runs format check (Prettier) and linting (ESLint)              |
+| `npm run format`     | Applies automatic formatting with Prettier                     |
+| `npm run lint`       | Runs static code analysis                                      |
+| `ng build`           | Compiles the project for production                            |
+| `ng generate --help` | Shows help and list of available schematics (components, etc.) |
 
-To build the project run:
+### Additional Resources
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- [Angular CLI Documentation](https://angular.dev/tools/cli)
