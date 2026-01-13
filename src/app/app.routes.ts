@@ -1,10 +1,9 @@
 import { Routes } from '@angular/router';
-import { FundList } from '@components/fund-list/fund-list';
 
 export const routes: Routes = [
   {
     path: 'funds',
-    component: FundList,
+    loadComponent: () => import('@components/fund-list/fund-list').then((m) => m.FundList),
     title: 'Funds List',
   },
   {
