@@ -1,7 +1,7 @@
 # Fund Manager App
 
 Vista previa - Preview
-https://d3dwenp2xyizu5.cloudfront.net/funds
+[d3dwenp2xyizu5.cloudfront.net](https://d3uf05ig8haql.cloudfront.net/)
 
 <img width="1919" height="914" alt="image" src="https://github.com/user-attachments/assets/fc897d6a-23ce-410c-8af9-50c648ba903d" />
 
