@@ -1,8 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Observable } from 'rxjs';
-import { NotificationDialog } from '@components/shared/notification-dialog/notification-dialog';
-import { NotificationMethod } from '@models/enums/notification-method.enum';
+import {
+  NotificationDialog,
+  NotificationDialogResult,
+} from '@components/shared/notification-dialog/notification-dialog';
 
 /**
  * Service to handle notification dialog operations.
@@ -16,11 +18,15 @@ export class NotificationDialogService {
   private readonly dialog = inject(MatDialog);
 
   /**
-   * Opens the notification method selection dialog.
-   * @returns Observable that emits the selected NotificationMethod or null if dismissed.
+   * Opens the notification and amount selection dialog.
+   * @param minAmount The minimum investment amount for the fund.
+   * @returns Observable that emits the dialog result or undefined if dismissed.
    */
-  openNotificationDialog(): Observable<NotificationMethod | undefined> {
-    const dialogRef = this.dialog.open(NotificationDialog);
+  openNotificationDialog(minAmount: number): Observable<NotificationDialogResult | undefined> {
+    const dialogRef = this.dialog.open(NotificationDialog, {
+      data: { minAmount },
+      width: '400px',
+    });
     return dialogRef.afterClosed();
   }
 }

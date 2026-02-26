@@ -90,22 +90,23 @@ export class FundList implements OnInit {
   /** Opens the notification dialog for a selected fund. */
   openDialog(fund: Fund): void {
     this.notificationDialogService
-      .openNotificationDialog()
+      .openNotificationDialog(fund.minAmount)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
         if (result) {
-          this.currentNotification = result;
-          this.subscribe(fund);
+          this.currentNotification = result.notification;
+          this.subscribe(fund, result.amount);
         }
       });
   }
 
-  /** Subscribes to the current fund with the selected notification method.
+  /** Subscribes to the current fund with the selected notification method and amount.
    * @param fund The fund to subscribe to.
+   * @param amount The investment amount.
    */
-  subscribe(fund: Fund): void {
+  subscribe(fund: Fund, amount: number): void {
     // Validate balance before calling the service
-    if (this.currentBalance() < fund.minAmount) {
+    if (this.currentBalance() < amount) {
       this.openSnackBar(ERROR_MESSAGES.INSUFFICIENT_BALANCE, 'error');
       return;
     }
@@ -115,7 +116,7 @@ export class FundList implements OnInit {
       'subscribe',
       fund,
       () => this.fundService.subscribeFund(fund.id, this.userId, notification),
-      () => fundStore.subscribe(fund, notification),
+      () => fundStore.subscribe(fund, amount, notification),
       SUCCESS_MESSAGES.SUBSCRIBE_SUCCESS(fund.name)
     );
   }
