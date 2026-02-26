@@ -7,6 +7,21 @@ Vista previa - Preview
 
 Este es un proyecto de gestión de fondos, desarrollado con Angular.
 
+## 🛠️ Stack Tecnológico
+
+Este proyecto utiliza las siguientes tecnologías principales:
+
+- **Framework principal:** Angular 21 (core, forms, router, animations, material, cdk)
+- **Librerías:** RxJS, TSLib
+- **Estilos:** Opcionalmente Tailwind CSS (a través de @tailwindcss/postcss)
+- **Herramientas de desarrollo:**
+  - TypeScript
+  - ESLint (con plugins para Angular y TypeScript)
+  - Prettier
+  - Vitest (testing)
+  - jsdom (testing)
+  - Angular CLI y herramientas de build
+
 ## 🇪🇸 Español
 
 ### Comandos Principales
@@ -29,6 +44,23 @@ Este es un proyecto de gestión de fondos, desarrollado con Angular.
 ## 🇺🇸 English
 
 Web application for fund management (FPV/FIC) for clients.
+
+## 🛠️ Technology Stack
+
+This project uses the following main technologies:
+
+- **Main framework:** Angular 21 (core, forms, router, animations, material, cdk)
+- **Libraries:** RxJS, TSLib
+- **Styling:** Optionally Tailwind CSS (via @tailwindcss/postcss)
+- **Development tools:**
+  - TypeScript
+  - ESLint (with Angular and TypeScript plugins)
+  - Prettier
+  - Vitest (testing)
+  - jsdom (testing)
+  - Angular CLI and build tools
+
+For more details, see the package.json file.
 
 ### Main Commands
 
