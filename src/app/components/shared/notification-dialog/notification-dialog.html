@@ -1,13 +1,26 @@
-<h2 mat-dialog-title>Seleccionar método de notificación</h2>
-<mat-dialog-content class="mat-typography text-center">
-  <mat-form-field>
-    <mat-select [(value)]="notification">
-      <mat-option [value]="notificationMethod.EMAIL">Email</mat-option>
-      <mat-option [value]="notificationMethod.SMS">SMS</mat-option>
-    </mat-select>
-  </mat-form-field>
+<h2 mat-dialog-title>Suscripción al fondo</h2>
+<mat-dialog-content class="mat-typography">
+  <div class="flex flex-col gap-4">
+    <mat-form-field>
+      <mat-label>Monto a invertir</mat-label>
+      <input matInput type="number" [(ngModel)]="amount" [min]="minAmount" required />
+      <mat-hint>Mínimo: {{ minAmount | currency }}</mat-hint>
+      @if (!isAmountValid) {
+        <mat-error>El monto debe ser al menos {{ minAmount | currency }}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Método de notificación</mat-label>
+      <mat-select [(value)]="notification">
+        <mat-option [value]="notificationMethod.EMAIL">Email</mat-option>
+        <mat-option [value]="notificationMethod.SMS">SMS</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
 </mat-dialog-content>
 <mat-dialog-actions align="end">
   <button matButton mat-dialog-close>Cancelar</button>
-  <button matButton [mat-dialog-close]="notification" cdkFocusInitial>Subscribirse</button>
+  <button matButton [mat-dialog-close]="dialogResult" [disabled]="!isAmountValid" cdkFocusInitial>
+    Suscribirse
+  </button>
 </mat-dialog-actions>

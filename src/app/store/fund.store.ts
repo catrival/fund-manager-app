@@ -46,18 +46,19 @@ class FundStore {
    * Subscribes the user to a fund if balance is sufficient.
    * Updates balance, subscriptions and error state.
    * @param fund The fund to subscribe to.
+   * @param amount The investment amount (must be >= fund.minAmount).
    * @param notification The notification method selected.
    * @returns true if subscription was successful, false otherwise.
    */
-  subscribe(fund: Fund, notification: NotificationMethod): boolean {
-    if (this.balance() < fund.minAmount) {
+  subscribe(fund: Fund, amount: number, notification: NotificationMethod): boolean {
+    if (this.balance() < amount) {
       this.error.set('Saldo insuficiente para suscribirse al fondo.');
       return false;
     }
 
-    this.balance.update((b) => b - fund.minAmount);
+    this.balance.update((b) => b - amount);
     this.subscriptions.update((s) => [...s, fund.id]);
-    this.addTransaction(fund, TransactionType.SUBSCRIBE, -fund.minAmount, notification);
+    this.addTransaction(fund, TransactionType.SUBSCRIBE, -amount, notification);
     this.error.set(null);
 
     return true;
